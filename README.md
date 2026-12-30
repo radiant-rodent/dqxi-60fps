@@ -2,7 +2,7 @@
 
 Makes Dragon Quest XI on 3DS run at a smooth 60 FPS instead of 30. The game does not get faster, only smoother.
 
-**This mod is made for [World Tree Translation](https://github.com/World-Tree-Translation/DragonQuestXI3DSTranslation)**, the English translation of the game. Install the translation first. The mod is not meant for the Japanese game or other translations.
+**This mod is made for [World Tree Translation](https://github.com/World-Tree-Translation/DragonQuestXI3DSTranslation)**, the English translation of the game. Install the translation first. It also works on the untouched Japanese game. Other translations are not supported.
 
 ### [⬇ Download](../../releases/latest)
 

@@ -10,3 +10,5 @@ Makes the game run at a smooth 60 FPS instead of 30, in 3D and 2D mode. The game
 3. Copy the `exefs` folder into it. If there is one already, merge them and keep all files.
 
 **Made for [World Tree Translation](https://github.com/World-Tree-Translation/DragonQuestXI3DSTranslation).** Install the translation first. If your version is not listed as working below, don't use the mod yet: the game can crash.
+
+It also works on the untouched Japanese game.
