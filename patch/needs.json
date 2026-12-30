@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": { "title_id": "0004000000199200", "code_size": 7090176, "code_crc32": "29ACCCCC" },
   "base": "0x100000",
   "translation": { "repo": "World-Tree-Translation/DragonQuestXI3DSTranslation", "since": "2026-12-24", "too_old": ["v1.0"] },

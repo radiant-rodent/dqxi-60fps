@@ -363,6 +363,7 @@ SRC['endframe']=('A',f"""
     cmp r1, #0
     beq #0x2D3078
     push {{r3, lr}}
+    bl @quads
     mov r0, sp
     bl #0x6F2394
     ldr r0, [r0]
@@ -491,16 +492,9 @@ r2d:
     str r2, [r1, #0x1c]
     b r2d
 """)
-# The extra picture fills the tick's quad / text buffers a second time: only if they are at most
+# The extra picture fills the tick's text buffers a second time: only if they are at most
 # half full (flags "hi" = no room). r5 = render task
 SRC['room']=('B',"""
-    ldr r0, [r5, #0x90]
-    ldrb r1, [r0, #0x18]
-    add r1, r1, r1, lsl #1
-    add r0, r0, r1, lsl #2
-    ldr r1, [r0, #8]
-    cmp r1, #0xD00
-    bxhi lr
     ldr r0, [r5, #0xa4]
     ldrb r1, [r0, #0x18]
     add r1, r1, r1, lsl #1
@@ -516,6 +510,22 @@ SRC['room']=('B',"""
     ldm r0, {r1, r2, r3}
     sub r2, r2, r1
     cmp r2, r3, lsr #1
+    bx lr
+""")
+# The two quad lists (R+0x90, room for 0x1C00 quads each, number of the current one at +0x18): the
+# extra picture takes the other list and starts it empty, as the game does for every picture. Both
+# in one list do not fit in crowded 2D scenes. The game's next picture flips back. r0 = render task
+SRC['quads']=('B',"""
+    ldr r1, [r0, #0x90]
+    ldrb r2, [r1, #0x18]
+    strb r2, [r1, #0x19]
+    eor r2, r2, #1
+    strb r2, [r1, #0x18]
+    add r2, r2, r2, lsl #1
+    add r1, r1, r2, lsl #2
+    mov r2, #0
+    str r2, [r1, #4]
+    str r2, [r1, #8]
     bx lr
 """)
 # Will the next tick (r10 = how long the last one took) and the extra picture each fit into one

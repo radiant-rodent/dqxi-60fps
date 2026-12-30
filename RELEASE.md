@@ -1,8 +1,10 @@
 Makes the game run at a smooth 60 FPS instead of 30, in 3D and 2D mode. The game does not get faster, only smoother.
 
+**New in 1.0.1:** crowded places in 2D mode, like forests, now run at 60 FPS too. To update, replace the old `code.ips` with the new one.
+
 **Which file?**
-- `60-FPS-1.0.0.zip`: to play
-- `60-FPS-1.0.0-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
+- `60-FPS-1.0.1.zip`: to play
+- `60-FPS-1.0.1-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
 
 **Install**
 1. Unpack the zip.
