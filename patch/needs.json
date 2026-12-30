@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "game": { "title_id": "0004000000199200", "code_size": 7090176, "code_crc32": "29ACCCCC" },
+  "base": "0x100000",
+  "translation": { "repo": "World-Tree-Translation/DragonQuestXI3DSTranslation", "since": "2026-12-24", "too_old": ["v1.0"] },
+  "tested": ["v1.1"],
+  "watch": [
+    { "name": "Engine_Initialize (start and main loop)", "at": "0x101B74", "size": 3192, "ok": [] },
+    { "name": "InitHeaps (memory areas, the mod borrows 128 KB)", "at": "0x102EF8", "size": 1612, "ok": ["746ac1c036f9a51f"] },
+    { "name": "Gfx_Display_PresentFrame", "at": "0x104DC0", "size": 280, "ok": [] },
+    { "name": "Gfx_SwapFrameBuffers", "at": "0x109E28", "size": 96, "ok": [] },
+    { "name": "Gfx_CreateMultiSpriteEffect (first copy)", "at": "0x1A3CA4", "size": 452, "ok": [] },
+    { "name": "Gfx_SpriteActor_CreateEightParts (second copy)", "at": "0x2B3F94", "size": 452, "ok": [] },
+    { "name": "Gfx_Overlay_BeginDraw", "at": "0x2D2D9C", "size": 732, "ok": [] },
+    { "name": "Gfx_Overlay_EndFrame", "at": "0x2D3078", "size": 312, "ok": [] },
+    { "name": "Gfx_SpriteActor_InitEightQuads (second copy)", "at": "0x3A1CEC", "size": 452, "ok": [] },
+    { "name": "buffer flip", "at": "0x569C94", "size": 32, "ok": [] },
+    { "name": "Gfx_CmdList_GetSingleton", "at": "0x6F2394", "size": 200, "ok": [] },
+    { "name": "std_introsort_loop (first copy)", "at": "0x720490", "size": 1060, "ok": [] },
+    { "name": "Text_SortPairsByFloatKey (second copy)", "at": "0x7208B4", "size": 1060, "ok": [] }
+  ]
+}

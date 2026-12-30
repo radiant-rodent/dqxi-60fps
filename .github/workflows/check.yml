@@ -1,0 +1,19 @@
+name: Check translation versions
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write # the list in the release text
+  issues: write
+concurrency: release-text
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { persist-credentials: false }
+      - run: node --test
+      - run: node tools/watch.mjs
+        env: { GITHUB_TOKEN: '${{ github.token }}' }

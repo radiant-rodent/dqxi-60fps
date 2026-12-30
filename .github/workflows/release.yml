@@ -1,0 +1,22 @@
+name: Make a release
+# Run by hand. The version comes from patch/needs.json.
+on: workflow_dispatch
+permissions:
+  contents: write
+  issues: write
+concurrency: release-text
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { persist-credentials: false }
+      - run: node --test
+      - run: node tools/pack.mjs
+      - run: |
+          V=$(node -p "require('./patch/needs.json').version")
+          gh release create "v$V" out/*.zip --title "60 FPS $V" --notes-file RELEASE.md --target "$GITHUB_SHA"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: node tools/watch.mjs
+        env: { GITHUB_TOKEN: '${{ github.token }}' }

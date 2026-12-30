@@ -1,0 +1,10 @@
+# game code and builds never belong in here
+*.bin
+*.3ds
+*.cia
+*.cci
+*.bps
+*.zip
+out/
+__pycache__/
+code/
