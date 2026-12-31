@@ -6,8 +6,8 @@ HEAP3=0x7F502C            # base address of the third fixed heap, set by InitHea
 CUT=0x20000               # bytes taken from its unused end
 # Code space: the game contains some functions twice, byte for byte the same. The second copy
 # becomes a jump to the first one and its body is free: copy: (first one, bytes of the copy)
-TWINS={0x7208B4:(0x720490,1060),0x3A1CEC:(0x1A3CA4,452),0x2B3F94:(0x1A3CA4,452)}
-REGIONS={'A':(0x7208B8,1056),'B':(0x3A1CF0,448),'C':(0x2B3F98,448)}
+TWINS={0x7208B4:(0x720490,1060),0x3A1CEC:(0x1A3CA4,452),0x2B3F94:(0x1A3CA4,452),0x4CE6E8:(0x4780D8,544)}
+REGIONS={'A':(0x7208B8,1056),'B':(0x3A1CF0,448),'C':(0x2B3F98,448),'D':(0x4CE6EC,540)}
 EQU=dict(FLAG=0,IDX=4,PREV=8,TARR=0xC,TEND=0x10,TLAST=0x14,SKIP=0x18,BACK=0x1C,GOOD=0x20,DREW=0x24,NH=0x28,NMAIN=0x2C,MISS=0x30,TMAIN=0x34,TH=0x38,PEAK=0x3C)
 S_OF="""
     ldr {r}, {l}
@@ -269,6 +269,8 @@ cmat:
     vmul.f32 s9, s9, s30
     vmul.f32 s10, s10, s30
     vmul.f32 s11, s11, s30
+    cmp r2, #0
+    blne @rigid
     vstm r0, {s0-s11}
 cnext:
     add r0, r0, #0x30
@@ -334,6 +336,80 @@ SRC['eye']=('B',"""
     vmls.f32 s28, s18, s19
     vmls.f32 s28, s22, s23
     b @check+0x6C
+""")
+# The average of two turned cameras is not a pure rotation any more: it shrinks a little. The game
+# places characters with the camera's position, worked out in a way that needs a pure rotation, so
+# they jumped sideways: the faster the turn and the further from the map's origin, the more. Makes
+# a rotation of s0-s11 again, seen from halfway between the two positions. In: s0-s11 average,
+# s12-s23 previous camera, current one at r6-0x30, s24/s25 from check (equal = not turned)
+SRC['rigid']=('D',"""
+    vadd.f32 s24, s24, s24
+    vcmp.f32 s25, s24
+    vmrs apsr_nzcv, fpscr
+    bxeq lr
+    vmul.f32 s24, s12, s15
+    vmla.f32 s24, s16, s19
+    vmla.f32 s24, s20, s23
+    vmul.f32 s25, s13, s15
+    vmla.f32 s25, s17, s19
+    vmla.f32 s25, s21, s23
+    vmul.f32 s26, s14, s15
+    vmla.f32 s26, s18, s19
+    vmla.f32 s26, s22, s23
+    sub ip, r6, #0x30
+    vldm ip, {s12-s23}
+    vmla.f32 s24, s12, s15
+    vmla.f32 s24, s16, s19
+    vmla.f32 s24, s20, s23
+    vmla.f32 s25, s13, s15
+    vmla.f32 s25, s17, s19
+    vmla.f32 s25, s21, s23
+    vmla.f32 s26, s14, s15
+    vmla.f32 s26, s18, s19
+    vmla.f32 s26, s22, s23
+    vmul.f32 s24, s24, s30
+    vmul.f32 s25, s25, s30
+    vmul.f32 s26, s26, s30
+    vldr s29, one
+    vmul.f32 s27, s8, s8
+    vmla.f32 s27, s9, s9
+    vmla.f32 s27, s10, s10
+    vsqrt.f32 s27, s27
+    vdiv.f32 s27, s29, s27
+    vmul.f32 s8, s8, s27
+    vmul.f32 s9, s9, s27
+    vmul.f32 s10, s10, s27
+    vmul.f32 s0, s5, s10
+    vmls.f32 s0, s6, s9
+    vmul.f32 s1, s6, s8
+    vmls.f32 s1, s4, s10
+    vmul.f32 s2, s4, s9
+    vmls.f32 s2, s5, s8
+    vmul.f32 s27, s0, s0
+    vmla.f32 s27, s1, s1
+    vmla.f32 s27, s2, s2
+    vsqrt.f32 s27, s27
+    vdiv.f32 s27, s29, s27
+    vmul.f32 s0, s0, s27
+    vmul.f32 s1, s1, s27
+    vmul.f32 s2, s2, s27
+    vmul.f32 s4, s9, s2
+    vmls.f32 s4, s10, s1
+    vmul.f32 s5, s10, s0
+    vmls.f32 s5, s8, s2
+    vmul.f32 s6, s8, s1
+    vmls.f32 s6, s9, s0
+    vmul.f32 s3, s0, s24
+    vmla.f32 s3, s1, s25
+    vmla.f32 s3, s2, s26
+    vmul.f32 s7, s4, s24
+    vmla.f32 s7, s5, s25
+    vmla.f32 s7, s6, s26
+    vmul.f32 s11, s8, s24
+    vmla.f32 s11, s9, s25
+    vmla.f32 s11, s10, s26
+    bx lr
+one: .float 1.0
 """)
 SRC['restore']=('A',"""
     ldr r0, [r4, #PREV]

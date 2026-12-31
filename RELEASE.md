@@ -1,10 +1,20 @@
+## New in 1.0.2
+
+- **Fixed:** characters no longer flicker or show a double image when you turn the camera with L or R.
+
+![Old and new version side by side, in slow motion](https://raw.githubusercontent.com/radiant-rodent/dqxi-60fps/v1.0.2/docs/camera-fix-slow.webp)
+
+*Slow motion, a quarter of the real speed.*
+
+**To update:** replace the old `code.ips` with the new one.
+
+## About the mod
+
 Makes the game run at a smooth 60 FPS instead of 30, in 3D and 2D mode. The game does not get faster, only smoother.
 
-**New in 1.0.1:** crowded places in 2D mode, like forests, now run at 60 FPS too. To update, replace the old `code.ips` with the new one.
-
 **Which file?**
-- `60-FPS-1.0.1.zip`: to play
-- `60-FPS-1.0.1-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
+- `60-FPS-1.0.2.zip`: to play
+- `60-FPS-1.0.2-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
 
 **Install**
 1. Unpack the zip.
