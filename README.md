@@ -13,7 +13,7 @@ Makes Dragon Quest XI on 3DS run at a smooth 60 FPS instead of 30. The game does
 
 ## Install
 
-1. Download `60-FPS-1.0.2.zip` and unpack it.
+1. Download `60-FPS-1.0.3.zip` and unpack it.
 2. In your emulator, right-click the game and choose **Open Mods Location**.
 3. Copy the `exefs` folder into the folder that opens. If there is one already, merge them and keep all files.
 4. Start the game.

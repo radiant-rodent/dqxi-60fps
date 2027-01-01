@@ -1,10 +1,8 @@
-## New in 1.0.2
+## New in 1.0.3
 
-- **Fixed:** characters no longer flicker or show a double image when you turn the camera with L or R.
+- **Fixed:** the game could freeze when you change the party line-up. Reported in [issue #2](https://github.com/radiant-rodent/dqxi-60fps/issues/2), thank you!
 
-![Old and new version side by side, in slow motion](https://raw.githubusercontent.com/radiant-rodent/dqxi-60fps/v1.0.2/docs/camera-fix-slow.webp)
-
-*Slow motion, a quarter of the real speed.*
+**Why it happened:** the mod draws an extra picture between two normal ones. When a new party member was still loading, that extra picture could try to draw them too early, and the game got stuck. Now the mod skips the extra picture until loading is done.
 
 **To update:** replace the old `code.ips` with the new one.
 
@@ -13,8 +11,8 @@
 Makes the game run at a smooth 60 FPS instead of 30, in 3D and 2D mode. The game does not get faster, only smoother.
 
 **Which file?**
-- `60-FPS-1.0.2.zip`: to play
-- `60-FPS-1.0.2-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
+- `60-FPS-1.0.3.zip`: to play
+- `60-FPS-1.0.3-DQXI-Studio.zip`: only for [your own mods in DQXI Studio](https://github.com/radiant-rodent/dqxi-60fps/blob/main/docs/STUDIO.md)
 
 **Install**
 1. Unpack the zip.

@@ -85,6 +85,8 @@ find:
     beq noh
     bl @room
     bhi noh
+    bl @ready
+    bhi noh
     ldr r6, [r5, #0x88]
     bl @interp2d
     bl @interp
@@ -586,6 +588,21 @@ SRC['room']=('B',"""
     ldm r0, {r1, r2, r3}
     sub r2, r2, r1
     cmp r2, r3, lsr #1
+    bx lr
+""")
+# Models the game has just loaded wait in a list (two at R+0xE88, 28 bytes each: start, next free,
+# size, ...; number of the current one at R+0xEC0) until the next normal picture copies them to video
+# memory. Drawn before that, the graphics chip gets whatever was there and can stop for good (changing
+# the party line-up froze): no extra picture while something waits. r5 = render task. Flags "hi" = wait
+SRC['ready']=('D',"""
+    ldr r0, [r5, #0x88]
+    add r0, r0, #0xe80
+    ldrb r1, [r0, #0x40]
+    rsb r1, r1, r1, lsl #3
+    add r0, r0, r1, lsl #2
+    ldr r1, [r0, #0xc]
+    ldr r0, [r0, #8]
+    cmp r1, r0
     bx lr
 """)
 # The two quad lists (R+0x90, room for 0x1C00 quads each, number of the current one at +0x18): the

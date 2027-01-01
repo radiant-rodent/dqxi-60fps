@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "game": { "title_id": "0004000000199200", "code_size": 7090176, "code_crc32": "29ACCCCC" },
   "base": "0x100000",
   "translation": { "repo": "World-Tree-Translation/DragonQuestXI3DSTranslation", "since": "2026-12-24", "too_old": ["v1.0"] },
@@ -17,6 +17,8 @@
     { "name": "Ui_PagedTextListWindow_Init (first copy)", "at": "0x4780D8", "size": 544, "ok": [] },
     { "name": "Ui_PagedListWindow3_Init (second copy)", "at": "0x4CE6E8", "size": 544, "ok": [] },
     { "name": "buffer flip", "at": "0x569C94", "size": 32, "ok": [] },
+    { "name": "Gfx_ModelQueue_Push (new models wait for the next picture)", "at": "0x57CCB8", "size": 64, "ok": [] },
+    { "name": "Gfx_ModelQueue_Flip", "at": "0x57D080", "size": 628, "ok": [] },
     { "name": "Gfx_CmdList_GetSingleton", "at": "0x6F2394", "size": 200, "ok": [] },
     { "name": "std_introsort_loop (first copy)", "at": "0x720490", "size": 1060, "ok": [] },
     { "name": "Text_SortPairsByFloatKey (second copy)", "at": "0x7208B4", "size": 1060, "ok": [] }
